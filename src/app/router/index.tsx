@@ -6,6 +6,8 @@ import { FavoritesPage } from '@/pages/Favorites';
 import { SearchPage } from '@/pages/Search';
 import { SettingsPage } from '@/pages/Settings';
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -37,4 +39,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+], { basename });
