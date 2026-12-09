@@ -2,6 +2,8 @@
 
 > A modern Notion-style productivity app built with React, TypeScript, and Tailwind CSS.
 
+**Live demo:** [https://mmatinmobini.github.io/noteflow/](https://mmatinmobini.github.io/noteflow/)
+
 This README is not just documentation — it is a **complete teacher** that walks you through every part of the project, explains **how** and **why** things work the way they do, and teaches you the concepts behind the code.
 
 ---
@@ -33,7 +35,8 @@ This README is not just documentation — it is a **complete teacher** that walk
 23. [Cloud Database & Sync](#23-cloud-database--sync)
 24. [Testing](#24-testing)
 25. [How to Run](#25-how-to-run)
-26. [Key Concepts to Remember](#26-key-concepts-to-remember)
+26. [Deployment (GitHub Pages)](#26-deployment-github-pages)
+27. [Key Concepts to Remember](#27-key-concepts-to-remember)
 
 ---
 
@@ -1350,7 +1353,40 @@ Get these from [app.supabase.com](https://app.supabase.com) → Project Settings
 
 ---
 
-## 26. Key Concepts to Remember
+## 26. Deployment (GitHub Pages)
+
+NoteFlow is hosted as a static site on GitHub Pages:
+
+**Live URL:** [https://mmatinmobini.github.io/noteflow/](https://mmatinmobini.github.io/noteflow/)
+
+Every push to `master` triggers `.github/workflows/deploy.yml`, which:
+
+1. Installs dependencies with `npm ci`.
+2. Builds the app with `VITE_BASE_PATH=/noteflow/` so assets resolve under the project subpath.
+3. Copies `dist/index.html` to `dist/404.html` so client-side routes work when visited directly.
+4. Uploads `dist/` as a Pages artifact and deploys it.
+
+The router reads `import.meta.env.BASE_URL` and uses it as its `basename`, so navigation stays inside `/noteflow/`.
+
+### Manual deployment
+
+Open **Actions -> Deploy to GitHub Pages -> Run workflow** in the repository, or run:
+
+```bash
+gh workflow run deploy.yml
+```
+
+### Enable cloud features on the deployed site
+
+The workflow reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from repository secrets. If those secrets are not set, the deployed app runs in local-only mode. To enable auth and cloud sync:
+
+1. Add both values under **Settings -> Secrets and variables -> Actions**.
+2. Re-run the deploy workflow.
+3. Add `https://mmatinmobini.github.io/noteflow/` to the allowed redirect URLs in your Supabase project.
+
+---
+
+## 27. Key Concepts to Remember
 
 Here are the most important concepts from this project:
 
